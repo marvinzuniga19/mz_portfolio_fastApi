@@ -9,6 +9,7 @@
     <meta name="description" content="Portfolio de Marvin Zúniga - Desarrollador Python especializado en FastAPI, Flask, Django y Flet. Proyectos web, aplicaciones desktop y móviles.">
     <meta name="keywords" content="Python developer, FastAPI, Flask, Django, Flet, portfolio, web developer, Python programmer">
     <meta name="author" content="Marvin Zúniga">
+    <meta name="theme-color" content="#0f172a">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -51,7 +52,7 @@
         <div class="container">
             <a class="navbar-brand" href="#" aria-label="Home">
                 <img src="{{ request.url_for('static', path='/images/yo.png') }}" alt="Marvin Zúniga Logo" class="navbar-logo">
-                Marvin's Portfolio
+                <span class="brand-text">Marvin's Portfolio</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -60,6 +61,9 @@
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                     <li class="nav-item">
                         <a class="nav-link" href="#about">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#projects">Projects</a>
@@ -81,9 +85,27 @@
     <!-- Hero Section -->
     <header class="hero-section">
         <div class="container">
-            <h1 class="hero-title">HI, I'M MARVIN <span class="lastname">ZUNIGA</span></h1>
-            <p>A passionate Python Developer building modern and efficient web solutions.</p>
-            <a href="/static/mzcv.pdf" download class="btn btn-primary btn-lg" aria-label="Download CV">Download CV</a>
+            <div class="hero-content">
+                <div class="hero-photo-wrapper">
+                    <img src="{{ request.url_for('static', path='/images/yo.png') }}" alt="Marvin Zúniga" class="hero-photo">
+                </div>
+                <h1 class="hero-title">HI, I'M <span class="lastname">MARVIN ZUNIGA</span></h1>
+                <p class="hero-typewriter">
+                    <span id="typewriter"></span><span class="typewriter-cursor">|</span>
+                </p>
+                <p class="hero-subtitle">A passionate Python Developer building modern and efficient web, desktop and mobile solutions.</p>
+                <div class="hero-badges">
+                    <span class="hero-badge">Python</span>
+                    <span class="hero-badge">FastAPI</span>
+                    <span class="hero-badge">Flask</span>
+                    <span class="hero-badge">Flet</span>
+                    <span class="hero-badge">Flutter</span>
+                </div>
+                <div class="hero-actions">
+                    <a href="/static/mzcv.pdf" download class="btn btn-primary btn-lg" aria-label="Download CV">Download CV</a>
+                    <a href="#contact" class="btn btn-outline-primary btn-lg" aria-label="Contact me">Contact Me</a>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -94,7 +116,27 @@
             <p class="lead text-center">I am a Python developer with extensive experience in creating robust web applications, data processing scripts, and automation tools. My expertise spans across various Python frameworks and libraries, including FastAPI, Flask, Django and Flet. I am passionate about writing clean, efficient, and scalable code, and constantly exploring new technologies to deliver innovative solutions.</p>
             <p class="text-center">Besides programming, I like listening to music, hiking, going to the movies, playing video games, occasionally reviewing open source projects.</p>
         </section>
-        
+
+        <!-- Skills Section -->
+        <section id="skills" class="mb-5 py-5 section-fade">
+            <h2 class="section-title">My Skills</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    {% for skill in skills %}
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name"><i class="bi {{ skill.icon }}"></i> {{ skill.name }}</span>
+                            <span class="skill-level">{{ skill.level }}%</span>
+                        </div>
+                        <div class="skill-bar" role="progressbar" aria-label="{{ skill.name }}" aria-valuenow="{{ skill.level }}" aria-valuemin="0" aria-valuemax="100">
+                            <div class="skill-bar-fill" data-level="{{ skill.level }}"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
         <!-- Projects Section -->
         <section id="projects" class="mb-5 py-5 section-fade">
             <h2 class="section-title">Some of my Projects</h2>
@@ -102,55 +144,102 @@
                 {% for project in projects %}
                 <div class="col">
                     <div class="card h-100">
-                        {% if project.image %}
-                        <img src="{{ request.url_for('static', path=project.image) }}" class="card-img-top" alt="{{ project.title }}">
-                        {% else %}
-                        <div class="card-img-top placeholder-image d-flex align-items-center justify-content-center">
-                            <i class="bi bi-image fs-2 text-muted"></i>
+                        <div class="card-img-wrapper">
+                            {% if project.image %}
+                            <img src="{{ request.url_for('static', path=project.image) }}" class="card-img-top" alt="{{ project.title }}">
+                            {% else %}
+                            <div class="card-img-top placeholder-image d-flex align-items-center justify-content-center">
+                                <i class="bi bi-image fs-2 text-muted"></i>
+                            </div>
+                            {% endif %}
+                            <div class="card-overlay">
+                                <i class="bi bi-github"></i> View on GitHub
+                            </div>
                         </div>
-                        {% endif %}
                         <div class="card-body">
                             <h5 class="card-title">{{ project.title }}</h5>
                             <p class="card-text">{{ project.description }}</p>
-                            <p class="card-text">
-                                <small class="text-muted">
-                                    <strong>Technologies:</strong> {{ project.technologies | join(", ") }}
-                                </small>
-                            </p>
-                            <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary" aria-label="View {{ project.title }} on GitHub">View Project</a>
+                            <div class="tech-tags">
+                                {% for tech in project.technologies %}
+                                <span class="tech-tag">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="card-actions">
+                                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary" aria-label="View {{ project.title }} on GitHub">GitHub</a>
+                                {% if project.live_url %}
+                                <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="View {{ project.title }} live">Live Demo</a>
+                                {% endif %}
+                            </div>
                         </div>
                     </div>
                 </div>
                 {% endfor %}
             </div>
         </section>
-        
+
         <!-- Location Section -->
         <section id="location" class="mb-5 py-5 section-fade">
             <h2 class="section-title">My Location</h2>
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <div class="map-container">
-                        <iframe 
-                            src="https://www.openstreetmap.org/export/embed.html?bbox=-86.265593%2C12.104518%2C-86.245593%2C12.154518&layer=mapnik&marker=12.129518%2C-86.255593"
-                            class="map-frame"
-                            allowfullscreen
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+                    <div class="location-card">
+                        <div class="map-container">
+                            <iframe 
+                                src="https://www.openstreetmap.org/export/embed.html?bbox=-86.265593%2C12.104518%2C-86.245593%2C12.154518&layer=mapnik&marker=12.129518%2C-86.255593"
+                                class="map-frame"
+                                allowfullscreen
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                        <div class="location-info">
+                            <p class="location-text"><i class="bi bi-geo-alt-fill"></i> Managua, Nicaragua</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Managua%2C+Nicaragua" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary" aria-label="Open location in Google Maps">
+                                <i class="bi bi-box-arrow-up-right"></i> Open in Google Maps
+                            </a>
+                        </div>
                     </div>
-                    <p class="text-center mt-3">
-                        <small class="text-muted">Managua, Nicaragua</small>
-                    </p>
                 </div>
             </div>
         </section>
-        
+
         <!-- Contact Section -->
         <section id="contact" class="mb-5 py-5 section-fade">
             <h2 class="section-title">Contact Me</h2>
             <p class="lead text-center">I'm always open to new opportunities and collaborations. Feel free to reach out!</p>
-            <ul class="list-unstyled text-center fs-4 d-flex justify-content-center gap-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-7 col-md-9">
+                    <div class="contact-card">
+                        <form id="contactForm" class="contact-form" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" id="contactSubmit" class="btn btn-primary btn-lg">Send Message</button>
+                                    <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-email text-center mt-4">
+                <span class="contact-email-text">marvin_zuniga19@outlook.com</span>
+                <button id="copyEmail" class="btn btn-sm btn-outline-primary" aria-label="Copy email to clipboard">
+                    <i class="bi bi-clipboard"></i> Copy
+                </button>
+            </div>
+            <ul class="list-unstyled text-center fs-4 d-flex justify-content-center gap-4 mt-4">
                 <li>
                     <a href="mailto:marvin_zuniga19@outlook.com" target="_blank" rel="noopener noreferrer" class="text-decoration-none contact-link" aria-label="Send email to Marvin Zúniga">
                         <i class="bi bi-envelope-fill"></i>
@@ -181,7 +270,39 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Marvin Zuniga. All rights reserved.</p>
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0">&copy; {{ current_year }} Marvin Zuniga. All rights reserved.</p>
+                </div>
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <ul class="footer-nav list-inline mb-0">
+                        <li class="list-inline-item"><a href="#about">About</a></li>
+                        <li class="list-inline-item"><a href="#skills">Skills</a></li>
+                        <li class="list-inline-item"><a href="#projects">Projects</a></li>
+                        <li class="list-inline-item"><a href="#location">Location</a></li>
+                        <li class="list-inline-item"><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item">
+                            <a href="mailto:marvin_zuniga19@outlook.com" target="_blank" rel="noopener noreferrer" class="contact-link footer-contact" aria-label="Send email to Marvin Zúniga">
+                                <i class="bi bi-envelope-fill"></i>
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="https://www.linkedin.com/in/marvin-z%C3%BAniga-alvarado-06b3361b0/" target="_blank" rel="noopener noreferrer" class="contact-link footer-contact" aria-label="Visit Marvin Zúniga's LinkedIn profile">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="https://github.com/marvinzuniga19" target="_blank" rel="noopener noreferrer" class="contact-link footer-contact" aria-label="Visit Marvin Zúniga's GitHub profile">
+                                <i class="bi bi-github"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </footer>
 
