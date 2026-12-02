@@ -957,6 +957,34 @@ body.light-theme .portfolio-nav.navbar-scrolled {
     background: var(--accent);
 }
 
+.whatsapp-float {
+    position: fixed;
+    z-index: 1001;
+    right: 24px;
+    bottom: 82px;
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    font-size: 26px;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.whatsapp-float:hover {
+    background: #1fb85a;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.whatsapp-float:focus-visible {
+    outline: 2px solid var(--text-main);
+    outline-offset: 3px;
+}
+
 .back-to-top {
     position: fixed;
     z-index: 1000;
