@@ -4,3 +4,4 @@ __pycache__/
 data/messages.jsonl
 .DS_Store
 AGENTS.md
+.gitignore
