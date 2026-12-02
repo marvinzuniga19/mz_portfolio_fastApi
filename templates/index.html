@@ -1,315 +1,228 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO Meta Tags -->
-    <title>Marvin Zúniga - Python Developer Portfolio</title>
-    <meta name="description" content="Portfolio de Marvin Zúniga - Desarrollador Python especializado en FastAPI, Flask, Django y Flet. Proyectos web, aplicaciones desktop y móviles.">
-    <meta name="keywords" content="Python developer, FastAPI, Flask, Django, Flet, portfolio, web developer, Python programmer">
+    <meta name="description" content="Portafolio de Marvin Zúniga, desarrollador web y de aplicaciones con Python, especializado en experiencias digitales y marketing digital.">
+    <meta name="keywords" content="Marvin Zúniga, desarrollador web, Python, FastAPI, Django, WordPress, SEO, Managua">
     <meta name="author" content="Marvin Zúniga">
-    <meta name="theme-color" content="#0f172a">
-    
-    <!-- Open Graph / Facebook -->
+    <meta name="theme-color" content="#0b0d0e">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Marvin Zúniga - Python Developer Portfolio">
-    <meta property="og:description" content="Portfolio profesional de Marvin Zúniga, desarrollador Python especializado en aplicaciones web y desktop">
+    <meta property="og:title" content="Marvin Zúniga | Desarrollador Web & Marketing Digital">
+    <meta property="og:description" content="Soluciones digitales modernas, funcionales y estratégicas.">
     <meta property="og:image" content="{{ request.url_for('static', path='/images/yo.png') }}">
-    
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Marvin Zúniga - Python Developer Portfolio">
-    <meta name="twitter:description" content="Portfolio profesional de Marvin Zúniga, desarrollador Python">
-    
-    <!-- Preload critical images -->
+    <meta name="twitter:title" content="Marvin Zúniga | Desarrollador Web">
+    <meta name="twitter:description" content="Desarrollo web, aplicaciones Python y marketing digital.">
+    <title>Marvin Zúniga | Desarrollador Web & Marketing Digital</title>
     <link rel="preload" href="{{ request.url_for('static', path='/images/yo.png') }}" as="image">
-    
-    <!-- Favicon -->
     <link rel="icon" href="{{ request.url_for('static', path='/images/yo.ico') }}" type="image/x-icon">
-    
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-    
-    <!-- Google Fonts - Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Bootstrap CSS -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ request.url_for('static', path='/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ request.url_for('static', path='/css/portfolio.css') }}">
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#" aria-label="Home">
-                <img src="{{ request.url_for('static', path='/images/yo.png') }}" alt="Marvin Zúniga Logo" class="navbar-logo">
-                <span class="brand-text">Marvin's Portfolio</span>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+    <nav class="navbar navbar-expand-lg fixed-top portfolio-nav" aria-label="Navegación principal">
+        <div class="container portfolio-container">
+            <a class="navbar-brand brand-lockup" href="#home" aria-label="Marvin Zúniga, inicio">
+                <span class="brand-mark" aria-hidden="true">MZ</span>
+                <span class="brand-name">Marvin Zuniga<span class="brand-dot">.</span></span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About Me</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#skills">Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#projects">Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#location">Location</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Proyectos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Sobre mí</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
                 </ul>
-                <button id="themeToggle" class="btn btn-outline-light btn-sm ms-lg-3 mt-3 mt-lg-0" type="button" aria-label="Cambiar tema">
-                    <i class="bi bi-moon-fill"></i>
-                </button>
+                <div class="nav-actions">
+                    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar a tema claro">
+                        <i class="bi bi-moon-fill" aria-hidden="true"></i>
+                    </button>
+                    <a class="button button-small button-outline nav-cv" href="{{ request.url_for('static', path='/mzcv.pdf') }}" download>
+                        Descargar CV <i class="bi bi-download" aria-hidden="true"></i>
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="hero-section">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-photo-wrapper">
-                    <img src="{{ request.url_for('static', path='/images/yo.png') }}" alt="Marvin Zúniga" class="hero-photo">
+    <main id="main-content">
+        <section id="home" class="hero-section section-fade" aria-labelledby="hero-title">
+            <div class="container portfolio-container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Desarrollador Web &amp; Marketing Digital</p>
+                    <h1 id="hero-title" class="hero-title">Construyendo soluciones digitales <span class="accent-text">que inspiran.</span></h1>
+                    <p class="hero-description">Soy desarrollador web especializado en crear experiencias digitales modernas, funcionales y estratégicas. Combino tecnología, diseño y marketing digital para desarrollar soluciones que generan valor.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#projects">Ver proyectos <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        <a class="button button-secondary" href="#contact">Contactar</a>
+                    </div>
+                    <div class="hero-stack" aria-label="Tecnologías principales">
+                        <span class="stack-label">Trabajo con</span>
+                        <span class="stack-item"><i class="bi bi-filetype-py" aria-hidden="true"></i> Python</span>
+                        <span class="stack-item"><i class="bi bi-lightning-charge" aria-hidden="true"></i> FastAPI</span>
+                        <span class="stack-item"><i class="bi bi-code-slash" aria-hidden="true"></i> Web</span>
+                    </div>
                 </div>
-                <h1 class="hero-title">HI, I'M <span class="lastname">MARVIN ZUNIGA</span></h1>
-                <p class="hero-typewriter">
-                    <span id="typewriter"></span><span class="typewriter-cursor">|</span>
-                </p>
-                <p class="hero-subtitle">A passionate Python Developer building modern and efficient web, desktop and mobile solutions.</p>
-                <div class="hero-badges">
-                    <span class="hero-badge">Python</span>
-                    <span class="hero-badge">FastAPI</span>
-                    <span class="hero-badge">Flask</span>
-                    <span class="hero-badge">Flet</span>
-                    <span class="hero-badge">Flutter</span>
-                </div>
-                <div class="hero-actions">
-                    <a href="/static/mzcv.pdf" download class="btn btn-primary btn-lg" aria-label="Download CV">Download CV</a>
-                    <a href="#contact" class="btn btn-outline-primary btn-lg" aria-label="Contact me">Contact Me</a>
+                <div class="hero-visual" aria-label="Retrato de Marvin Zúniga">
+                    <img class="hero-photo" src="{{ request.url_for('static', path='/images/yo.png') }}" alt="Marvin Zúniga" width="691" height="691" fetchpriority="high">
                 </div>
             </div>
-        </div>
-    </header>
-
-    <div class="container">
-        <!-- About Me Section -->
-        <section id="about" class="mb-5 py-5 section-fade">
-            <h2 class="section-title">About Me</h2>
-            <p class="lead text-center">I am a Python developer with extensive experience in creating robust web applications, data processing scripts, and automation tools. My expertise spans across various Python frameworks and libraries, including FastAPI, Flask, Django and Flet. I am passionate about writing clean, efficient, and scalable code, and constantly exploring new technologies to deliver innovative solutions.</p>
-            <p class="text-center">Besides programming, I like listening to music, hiking, going to the movies, playing video games, occasionally reviewing open source projects.</p>
+            <div class="hero-bottom container portfolio-container" aria-hidden="true">
+                <span>Managua, Nicaragua</span>
+                <span class="hero-scroll">Desliza para explorar <i class="bi bi-arrow-down"></i></span>
+            </div>
         </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="mb-5 py-5 section-fade">
-            <h2 class="section-title">My Skills</h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
+        <div class="container portfolio-container content-wrap">
+            <section id="skills" class="content-section section-fade" aria-labelledby="skills-title">
+                <div class="section-heading">
+                    <div><p class="eyebrow section-kicker">Conocimiento aplicado</p><h2 id="skills-title" class="section-title">Mis habilidades</h2></div>
+                    <p class="section-intro">Tecnologías con las que trabajo para crear productos digitales sólidos y útiles.</p>
+                </div>
+                <div class="skills-grid">
                     {% for skill in skills %}
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name"><i class="bi {{ skill.icon }}"></i> {{ skill.name }}</span>
-                            <span class="skill-level">{{ skill.level }}%</span>
-                        </div>
-                        <div class="skill-bar" role="progressbar" aria-label="{{ skill.name }}" aria-valuenow="{{ skill.level }}" aria-valuemin="0" aria-valuemax="100">
-                            <div class="skill-bar-fill" data-level="{{ skill.level }}"></div>
-                        </div>
-                    </div>
+                    <article class="skill-card card">
+                        <i class="bi {{ skill.icon }} skill-icon" aria-hidden="true"></i>
+                        <h3>{{ skill.name }}</h3>
+                    </article>
                     {% endfor %}
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="mb-5 py-5 section-fade">
-            <h2 class="section-title">Some of my Projects</h2>
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                {% for project in projects %}
-                <div class="col">
-                    <div class="card h-100">
-                        <div class="card-img-wrapper">
+            <section id="projects" class="content-section section-fade" aria-labelledby="projects-title">
+                <div class="section-heading">
+                    <div><p class="eyebrow section-kicker">Selección de trabajo</p><h2 id="projects-title" class="section-title">Algunos de mis trabajos</h2></div>
+                    <p class="section-intro">Proyectos reales que reflejan mi experiencia construyendo soluciones para distintos retos.</p>
+                </div>
+                <div class="projects-grid">
+                    {% for project in projects %}
+                    <article class="project-card card">
+                        <a class="project-image" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="Ver {{ project.title }} en GitHub">
                             {% if project.image %}
-                            <img src="{{ request.url_for('static', path=project.image) }}" class="card-img-top" alt="{{ project.title }}">
+                            <img src="{{ request.url_for('static', path=project.image) }}" alt="Vista previa de {{ project.title }}" loading="lazy">
                             {% else %}
-                            <div class="card-img-top placeholder-image d-flex align-items-center justify-content-center">
-                                <i class="bi bi-image fs-2 text-muted"></i>
-                            </div>
+                            <span class="project-placeholder"><i class="bi bi-image" aria-hidden="true"></i></span>
                             {% endif %}
-                            <div class="card-overlay">
-                                <i class="bi bi-github"></i> View on GitHub
+                            <span class="project-image-link"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                        </a>
+                        <div class="project-body">
+                            <h3 class="project-title">{{ project.title }}</h3>
+                            <p class="project-description">{{ project.description }}</p>
+                            <div class="tech-tags" aria-label="Tecnologías utilizadas">
+                                {% for tech in project.technologies %}<span class="tech-tag">{{ tech }}</span>{% endfor %}
                             </div>
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">{{ project.title }}</h5>
-                            <p class="card-text">{{ project.description }}</p>
-                            <div class="tech-tags">
-                                {% for tech in project.technologies %}
-                                <span class="tech-tag">{{ tech }}</span>
-                                {% endfor %}
-                            </div>
-                            <div class="card-actions">
-                                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary" aria-label="View {{ project.title }} on GitHub">GitHub</a>
+                            <div class="project-actions">
                                 {% if project.live_url %}
-                                <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="View {{ project.title }} live">Live Demo</a>
+                                <a class="project-link project-link-primary" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Ver proyecto <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                                {% endif %}
+                                {% if project.github_url %}
+                                <a class="project-link" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">Repositorio <i class="bi bi-github" aria-hidden="true"></i></a>
                                 {% endif %}
                             </div>
                         </div>
-                    </div>
+                    </article>
+                    {% endfor %}
                 </div>
-                {% endfor %}
-            </div>
-        </section>
+                <div class="text-center mt-4">
+                    <a class="button button-secondary" href="https://github.com/marvinzuniga19" target="_blank" rel="noopener noreferrer">
+                        Ver más en GitHub <i class="bi bi-github" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </section>
 
-        <!-- Location Section -->
-        <section id="location" class="mb-5 py-5 section-fade">
-            <h2 class="section-title">My Location</h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="location-card">
+            <section id="about" class="content-section about-section section-fade" aria-labelledby="about-title">
+                <div class="about-copy">
+                    <p class="eyebrow section-kicker">Una combinación poco común</p>
+                    <h2 id="about-title" class="section-title">Tecnología con perspectiva de negocio.</h2>
+                    <p class="about-lead">Desarrollador web con experiencia en tecnología, administración y marketing digital.</p>
+                    <p class="about-description">Mi trayectoria combina una base en Ingeniería Industrial y más de 8 años de experiencia en contabilidad y administración con el desarrollo de productos digitales. Hoy aplico esa perspectiva para crear soluciones con Python, sitios WordPress y estrategias de SEO y marketing digital.</p>
+                </div>
+                <div class="about-highlights">
+                    <article class="highlight-card card"><span class="highlight-number">01</span><div><h3>Ingeniería Industrial</h3><p>Una mirada analítica para entender procesos y resolver problemas.</p></div></article>
+                    <article class="highlight-card card"><span class="highlight-number">08<span>+</span></span><div><h3>Experiencia profesional</h3><p>Más de ocho años en contabilidad y administración.</p></div></article>
+                    <article class="highlight-card card"><span class="highlight-number"><i class="bi bi-code-slash" aria-hidden="true"></i></span><div><h3>Desarrollo y crecimiento</h3><p>Aplicaciones Python, desarrollo web, WordPress y posicionamiento SEO.</p></div></article>
+                </div>
+            </section>
+
+            <section id="services" class="content-section section-fade" aria-labelledby="services-title">
+                <div class="section-heading">
+                    <div><p class="eyebrow section-kicker">Cómo puedo ayudarte</p><h2 id="services-title" class="section-title">Servicios profesionales</h2></div>
+                    <p class="section-intro">Acompañamiento técnico y estratégico desde la idea hasta una solución lista para crecer.</p>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card card"><span class="service-icon"><i class="bi bi-window" aria-hidden="true"></i></span><h3>Desarrollo web</h3><p>Experiencias web modernas, accesibles y adaptadas a las necesidades de tu negocio.</p></article>
+                    <article class="service-card card"><span class="service-icon"><i class="bi bi-braces" aria-hidden="true"></i></span><h3>Aplicaciones con Python</h3><p>Aplicaciones y herramientas con Python para resolver necesidades concretas.</p></article>
+                    <article class="service-card card"><span class="service-icon"><i class="bi bi-wordpress" aria-hidden="true"></i></span><h3>Desarrollo WordPress</h3><p>Sitios WordPress administrables, claros y preparados para crecer.</p></article>
+                    <article class="service-card card"><span class="service-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span><h3>Automatización</h3><p>Optimización de tareas repetitivas para liberar tiempo y reducir trabajo manual.</p></article>
+                    <article class="service-card card"><span class="service-icon"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span><h3>SEO y posicionamiento</h3><p>Mejoras técnicas y de contenido para que tu sitio sea más fácil de encontrar.</p></article>
+                    <article class="service-card card"><span class="service-icon"><i class="bi bi-megaphone" aria-hidden="true"></i></span><h3>Marketing digital</h3><p>Presencia digital estratégica alineada con tus objetivos y audiencia.</p></article>
+                </div>
+            </section>
+
+            <section id="contact" class="content-section contact-section section-fade" aria-labelledby="contact-title">
+                <div class="contact-heading">
+                    <p class="eyebrow section-kicker">Contacto</p>
+                    <h2 id="contact-title" class="section-title">Hablemos sobre tu próximo proyecto</h2>
+                    <p>Estoy disponible para trabajar en nuevos proyectos, colaboraciones o simplemente conversar sobre ideas digitales.</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-details">
+                        <div class="email-control">
+                            <a class="contact-detail" href="mailto:marvin_zuniga19@outlook.com"><span class="contact-icon"><i class="bi bi-envelope" aria-hidden="true"></i></span><span><small>Correo electrónico</small><strong>marvin_zuniga19@outlook.com</strong></span></a>
+                            <button id="copyEmail" class="copy-email" type="button" aria-label="Copiar correo electrónico"><i class="bi bi-clipboard" aria-hidden="true"></i> Copiar</button>
+                        </div>
+                        <div id="location" class="contact-detail"><span class="contact-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span><span><small>Ubicación</small><strong>Managua, Nicaragua</strong></span></div>
+                        <div class="social-links" aria-label="Redes sociales">
+                            <a href="https://github.com/marvinzuniga19" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Marvin Zúniga"><i class="bi bi-github" aria-hidden="true"></i></a>
+                            <a href="https://www.linkedin.com/in/marvin-z%C3%BAniga-alvarado-06b3361b0/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Marvin Zúniga"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+                        </div>
                         <div class="map-container">
-                            <iframe 
-                                src="https://www.openstreetmap.org/export/embed.html?bbox=-86.265593%2C12.104518%2C-86.245593%2C12.154518&layer=mapnik&marker=12.129518%2C-86.255593"
-                                class="map-frame"
-                                allowfullscreen
-                                loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade">
-                            </iframe>
+                            <iframe title="Mapa de Managua, Nicaragua" src="https://www.openstreetmap.org/export/embed.html?bbox=-86.265593%2C12.104518%2C-86.245593%2C12.154518&layer=mapnik&marker=12.129518%2C-86.255593" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
-                        <div class="location-info">
-                            <p class="location-text"><i class="bi bi-geo-alt-fill"></i> Managua, Nicaragua</p>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Managua%2C+Nicaragua" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary" aria-label="Open location in Google Maps">
-                                <i class="bi bi-box-arrow-up-right"></i> Open in Google Maps
-                            </a>
-                        </div>
+                        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Managua%2C+Nicaragua" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="mb-5 py-5 section-fade">
-            <h2 class="section-title">Contact Me</h2>
-            <p class="lead text-center">I'm always open to new opportunities and collaborations. Feel free to reach out!</p>
-            <div class="row justify-content-center">
-                <div class="col-lg-7 col-md-9">
-                    <div class="contact-card">
-                        <form id="contactForm" class="contact-form" novalidate>
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label for="name" class="form-label">Name</label>
-                                    <input type="text" class="form-control" id="name" name="name" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="email" class="form-label">Email</label>
-                                    <input type="email" class="form-control" id="email" name="email" required>
-                                </div>
-                                <div class="col-12">
-                                    <label for="message" class="form-label">Message</label>
-                                    <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
-                                </div>
-                                <div class="col-12">
-                                    <button type="submit" id="contactSubmit" class="btn btn-primary btn-lg">Send Message</button>
-                                    <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-                                </div>
-                            </div>
+                    <div class="contact-card card">
+                        <form id="contactForm" class="contact-form">
+                            <div class="form-field"><label for="name">Nombre</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+                            <div class="form-field"><label for="email">Correo electrónico</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+                            <div class="form-field"><label for="message">Cuéntame sobre tu proyecto</label><textarea id="message" name="message" rows="5" required></textarea></div>
+                            <button type="submit" id="contactSubmit" class="button button-primary">Enviar mensaje <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+                            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
                         </form>
                     </div>
                 </div>
-            </div>
-            <div class="contact-email text-center mt-4">
-                <span class="contact-email-text">marvin_zuniga19@outlook.com</span>
-                <button id="copyEmail" class="btn btn-sm btn-outline-primary" aria-label="Copy email to clipboard">
-                    <i class="bi bi-clipboard"></i> Copy
-                </button>
-            </div>
-            <ul class="list-unstyled text-center fs-4 d-flex justify-content-center gap-4 mt-4">
-                <li>
-                    <a href="mailto:marvin_zuniga19@outlook.com" target="_blank" rel="noopener noreferrer" class="text-decoration-none contact-link" aria-label="Send email to Marvin Zúniga">
-                        <i class="bi bi-envelope-fill"></i>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.linkedin.com/in/marvin-z%C3%BAniga-alvarado-06b3361b0/" target="_blank" rel="noopener noreferrer" class="text-decoration-none contact-link" aria-label="Visit Marvin Zúniga's LinkedIn profile">
-                        <i class="bi bi-linkedin"></i>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://github.com/marvinzuniga19" target="_blank" rel="noopener noreferrer" class="text-decoration-none contact-link" aria-label="Visit Marvin Zúniga's GitHub profile">
-                        <i class="bi bi-github"></i>
-                    </a>
-                </li>
-            </ul>
-        </section>
-    </div>
+            </section>
+        </div>
+    </main>
 
-    <!-- Progress Bar -->
-    <div id="progressBar" class="progress-bar" aria-label="Reading progress"></div>
-    
-    <!-- Back to Top Button -->
-    <button id="backToTop" class="back-to-top" aria-label="Volver arriba" title="Volver arriba">
-        <i class="bi bi-arrow-up"></i>
-    </button>
+    <div id="progressBar" class="progress-bar" aria-hidden="true"></div>
+    <button id="backToTop" class="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
-                    <p class="mb-0">&copy; {{ current_year }} Marvin Zuniga. All rights reserved.</p>
-                </div>
-                <div class="col-md-4 text-center mb-3 mb-md-0">
-                    <ul class="footer-nav list-inline mb-0">
-                        <li class="list-inline-item"><a href="#about">About</a></li>
-                        <li class="list-inline-item"><a href="#skills">Skills</a></li>
-                        <li class="list-inline-item"><a href="#projects">Projects</a></li>
-                        <li class="list-inline-item"><a href="#location">Location</a></li>
-                        <li class="list-inline-item"><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-4 text-center text-md-end">
-                    <ul class="list-inline mb-0">
-                        <li class="list-inline-item">
-                            <a href="mailto:marvin_zuniga19@outlook.com" target="_blank" rel="noopener noreferrer" class="contact-link footer-contact" aria-label="Send email to Marvin Zúniga">
-                                <i class="bi bi-envelope-fill"></i>
-                            </a>
-                        </li>
-                        <li class="list-inline-item">
-                            <a href="https://www.linkedin.com/in/marvin-z%C3%BAniga-alvarado-06b3361b0/" target="_blank" rel="noopener noreferrer" class="contact-link footer-contact" aria-label="Visit Marvin Zúniga's LinkedIn profile">
-                                <i class="bi bi-linkedin"></i>
-                            </a>
-                        </li>
-                        <li class="list-inline-item">
-                            <a href="https://github.com/marvinzuniga19" target="_blank" rel="noopener noreferrer" class="contact-link footer-contact" aria-label="Visit Marvin Zúniga's GitHub profile">
-                                <i class="bi bi-github"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+    <footer class="site-footer">
+        <div class="container portfolio-container footer-content">
+            <a class="footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">MZ</span><span><strong>Marvin Zúniga</strong><small>Desarrollador Web &amp; Marketing Digital</small></span></a>
+            <p class="footer-copyright">&copy; {{ current_year }} Marvin Zúniga. Todos los derechos reservados.</p>
+            <div class="footer-socials" aria-label="Redes sociales">
+                <a href="https://github.com/marvinzuniga19" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/marvin-z%C3%BAniga-alvarado-06b3361b0/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+                <a href="mailto:marvin_zuniga19@outlook.com" aria-label="Correo electrónico"><i class="bi bi-envelope" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
 
-    <!-- Bootstrap JS Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-
-    <!-- Custom JS -->
-    <script src="{{ request.url_for('static', path='/js/main.js') }}"></script>
+    <script src="{{ request.url_for('static', path='/js/main.js') }}" defer></script>
 </body>
 </html>

@@ -6,9 +6,8 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
     const themeToggle = document.getElementById('themeToggle');
     if (!themeToggle) return;
 
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const storedTheme = localStorage.getItem('theme');
-    const initialTheme = storedTheme || (prefersDark ? 'dark' : 'light');
+    const initialTheme = storedTheme || 'dark';
 
     const applyTheme = (theme) => {
         document.body.classList.toggle('light-theme', theme === 'light');
@@ -125,10 +124,10 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
     if (!heroTitle) return;
 
     heroTitle.style.opacity = '0';
-    heroTitle.style.animation = 'fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) forwards';
+    heroTitle.style.animation = 'fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards';
     if (lastname) {
         lastname.style.opacity = '0';
-        lastname.style.animation = 'fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards';
+        lastname.style.animation = 'fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards';
     }
 })();
 
@@ -164,75 +163,54 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
         setTimeout(type, deleting ? 40 : 90);
     }
 
-    setTimeout(type, 500);
+    setTimeout(type, 200);
 })();
 
 // Intersection Observer for scroll reveal + skill bars
 (function() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
+    const revealElements = document.querySelectorAll('.section-fade, .card');
+    const skillBars = document.querySelectorAll('.skill-bar-fill');
 
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const element = entry.target;
-
-            if (element.classList.contains('section-fade')) {
-                element.style.opacity = '1';
-                element.style.transform = 'translateY(0)';
-            } else if (element.classList.contains('card')) {
-                const delay = Array.from(element.parentNode.children).indexOf(element) * 0.1;
-                setTimeout(() => {
-                    element.style.opacity = '1';
-                    element.style.transform = 'translateY(0)';
-                }, delay * 1000);
-            } else if (element.classList.contains('skill-bar-fill')) {
-                element.style.width = element.dataset.level + '%';
-            }
-
-            observer.unobserve(element);
-        });
-    }, observerOptions);
-
-    function initializeAnimations() {
-        document.querySelectorAll('.section-fade').forEach(section => {
-            section.style.opacity = '0';
-            section.style.transform = 'translateY(30px)';
-            section.style.transition = 'opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
-            observer.observe(section);
-        });
-
-        document.querySelectorAll('.card').forEach((card, index) => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px) scale(0.95)';
-            card.style.transition = `opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.1}s, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.1}s`;
-            observer.observe(card);
-        });
-
-        document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-            bar.style.width = '0';
-            observer.observe(bar);
-        });
-    }
-
-    if (prefersReducedMotion) {
-        document.querySelectorAll('.section-fade, .card').forEach(el => {
-            el.style.opacity = '1';
-            el.style.transform = 'none';
-        });
-        document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        skillBars.forEach(bar => {
             bar.style.width = bar.dataset.level + '%';
         });
         return;
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initializeAnimations);
-    } else {
-        initializeAnimations();
-    }
+    const observer = new IntersectionObserver(function(entries, currentObserver) {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const element = entry.target;
+            if (element.classList.contains('skill-bar-fill')) {
+                element.style.width = element.dataset.level + '%';
+            } else {
+                element.classList.add('is-visible');
+            }
+            currentObserver.unobserve(element);
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(element => {
+        element.classList.add('scroll-reveal');
+
+        if (element.classList.contains('card')) {
+            const siblings = Array.from(element.parentElement.children).filter(child => child.classList.contains('card'));
+            const stagger = siblings.indexOf(element) % 4;
+            element.style.setProperty('--reveal-delay', `${stagger * 70}ms`);
+        }
+
+        observer.observe(element);
+    });
+
+    skillBars.forEach(bar => {
+        bar.style.width = '0';
+        observer.observe(bar);
+    });
 })();
 
 // Contact form
@@ -246,13 +224,13 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
 
-        const name = form.name.value.trim();
-        const email = form.email.value.trim();
-        const message = form.message.value.trim();
+        const name = form.elements.namedItem('name').value.trim();
+        const email = form.elements.namedItem('email').value.trim();
+        const message = form.elements.namedItem('message').value.trim();
 
         if (!name || !email || !message) {
             status.className = 'form-status error';
-            status.textContent = 'Please fill in all fields.';
+            status.textContent = 'Por favor, completa todos los campos.';
             return;
         }
 
@@ -268,14 +246,14 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
             });
 
             const data = await response.json();
-            if (!response.ok) throw new Error(data.detail || 'Something went wrong');
+            if (!response.ok) throw new Error(data.detail || 'Ocurrió un error.');
 
             status.className = 'form-status success';
-            status.textContent = 'Message sent successfully. Thank you!';
+            status.textContent = 'Mensaje enviado correctamente. ¡Gracias!';
             form.reset();
         } catch (err) {
             status.className = 'form-status error';
-            status.textContent = 'There was an error sending your message. Please try again.';
+            status.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo.';
         } finally {
             submitBtn.disabled = false;
         }
@@ -296,9 +274,9 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
             if (icon) {
                 icon.className = 'bi bi-check-lg';
             }
-            copyBtn.innerHTML = '<i class="bi bi-check-lg"></i> Copied!';
+            copyBtn.innerHTML = '<i class="bi bi-check-lg"></i> ¡Copiado!';
             setTimeout(() => {
-                copyBtn.innerHTML = '<i class="bi bi-clipboard"></i> Copy';
+                copyBtn.innerHTML = '<i class="bi bi-clipboard"></i> Copiar';
             }, 2000);
         } catch (err) {
             const temp = document.createElement('textarea');
@@ -307,9 +285,9 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
             temp.select();
             document.execCommand('copy');
             document.body.removeChild(temp);
-            copyBtn.innerHTML = '<i class="bi bi-check-lg"></i> Copied!';
+            copyBtn.innerHTML = '<i class="bi bi-check-lg"></i> ¡Copiado!';
             setTimeout(() => {
-                copyBtn.innerHTML = '<i class="bi bi-clipboard"></i> Copy';
+                copyBtn.innerHTML = '<i class="bi bi-clipboard"></i> Copiar';
             }, 2000);
         }
     });
